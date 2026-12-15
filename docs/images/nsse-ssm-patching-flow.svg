@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Fluxo Automatizado de Patch Management com AWS Systems Manager (SSM)">
+  <defs>
+    <pattern id="dot-grid-ssm" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#CBD5E1" opacity="0.7" />
+    </pattern>
+
+    <filter id="shadow-ssm" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+
+    <marker id="arrow-amber-ssm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-emerald-ssm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+      .badge { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .pill { font-size: 10px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="440" fill="#F8FAFC" rx="16" />
+  <rect width="1280" height="440" fill="url(#dot-grid-ssm)" rx="16" />
+  <rect x="0.75" y="0.75" width="1278.5" height="438.5" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(36, 26)">
+    <rect x="0" y="2" width="6" height="42" rx="3" fill="#D97706" />
+    <text x="18" y="21" class="sans title">Automação de Patching &amp; Auditoria · AWS Systems Manager (server/)</text>
+    <text x="18" y="40" class="sans subtitle">Governança contínua de atualizações de segurança Debian sem acesso SSH e com logs centralizados em S3</text>
+  </g>
+
+  <!-- CARD 1: Patch Baseline -->
+  <g transform="translate(36, 98)">
+    <rect x="0" y="0" width="276" height="248" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" filter="url(#shadow-ssm)" />
+    <rect x="0" y="0" width="276" height="34" rx="14" fill="#FFFBEB" />
+    <rect x="0" y="20" width="276" height="14" fill="#FFFBEB" />
+    <line x1="0" y1="34" x2="276" y2="34" stroke="#FDE68A" />
+    <text x="16" y="22" class="sans badge" fill="#B45309">1. PATCH BASELINE</text>
+
+    <text x="16" y="60" class="sans card-title" fill="#92400E">DebianProductionBaseLine</text>
+    <text x="16" y="78" class="mono pill" fill="#B45309">ssm.patching.baseline.tf</text>
+
+    <line x1="16" y1="92" x2="260" y2="92" stroke="#E2E8F0" />
+    <text x="16" y="114" class="sans card-sub">• SO alvo: <tspan class="mono" font-weight="700" fill="#0F172A">DEBIAN</tspan></text>
+    <text x="16" y="135" class="sans" font-size="11" font-weight="500" fill="#475569">• Somente segurança (<tspan class="mono" font-size="10">non_security=false</tspan>)</text>
+    <text x="16" y="156" class="sans card-sub">• Blocos dinâmicos aninhados:</text>
+    <rect x="16" y="168" width="244" height="62" rx="8" fill="#FFFBEB" stroke="#FDE68A" />
+    <text x="26" y="187" class="mono pill" fill="#92400E">dynamic "approval_rule"</text>
+    <text x="36" y="203" class="mono pill" fill="#B45309">↳ dynamic "patch_filter"</text>
+    <text x="36" y="219" class="sans" font-size="10" fill="#64748B">approve_after_days + compliance_level</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="312" y1="222" x2="344" y2="222" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber-ssm)" />
+
+  <!-- CARD 2: Patch Group -->
+  <g transform="translate(348, 98)">
+    <rect x="0" y="0" width="268" height="248" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" filter="url(#shadow-ssm)" />
+    <rect x="0" y="0" width="268" height="34" rx="14" fill="#FFFBEB" />
+    <rect x="0" y="20" width="268" height="14" fill="#FFFBEB" />
+    <line x1="0" y1="34" x2="268" y2="34" stroke="#FDE68A" />
+    <text x="16" y="22" class="sans badge" fill="#B45309">2. PATCH GROUP &amp; TARGETS</text>
+
+    <text x="16" y="60" class="sans card-title" fill="#92400E">aws_ssm_patch_group</text>
+    <text x="16" y="78" class="mono pill" fill="#B45309">ssm.patching.patch-group.tf</text>
+
+    <line x1="16" y1="92" x2="252" y2="92" stroke="#E2E8F0" />
+    <text x="16" y="114" class="sans card-sub">• Associa a baseline à tag da frota:</text>
+    <rect x="16" y="126" width="236" height="32" rx="8" fill="#FEF3C7" stroke="#FCD34D" />
+    <text x="134" y="146" text-anchor="middle" class="mono pill" fill="#92400E">tag:Patch Group = var.patch_group</text>
+
+    <text x="16" y="182" class="sans card-sub">• Segregação segura por ambiente</text>
+    <text x="16" y="202" class="sans card-sub">• Aplicado nos ASGs de Control</text>
+    <text x="16" y="218" class="sans card-sub">  Plane e Workers via Launch Template</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="616" y1="222" x2="648" y2="222" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber-ssm)" />
+
+  <!-- CARD 3: State Manager Association -->
+  <g transform="translate(652, 98)">
+    <rect x="0" y="0" width="284" height="248" rx="14" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow-ssm)" />
+    <rect x="0" y="0" width="284" height="34" rx="14" fill="#ECFDF5" />
+    <rect x="0" y="20" width="284" height="14" fill="#ECFDF5" />
+    <line x1="0" y1="34" x2="284" y2="34" stroke="#A7F3D0" />
+    <text x="16" y="22" class="sans badge" fill="#047857">3. STATE MANAGER ASSOCIATION</text>
+
+    <text x="16" y="60" class="sans card-title" fill="#064E3B">DebianRunPatchAssociation</text>
+    <text x="16" y="78" class="mono pill" fill="#047857">ssm.patching.association.tf</text>
+
+    <line x1="16" y1="92" x2="268" y2="92" stroke="#E2E8F0" />
+    <text x="16" y="114" class="sans card-sub">• Documento: <tspan class="mono" font-weight="700" fill="#065F46">AWS-RunPatchBaseline</tspan></text>
+    <text x="16" y="135" class="sans card-sub">• Agendamento: <tspan class="mono" font-weight="600">cron(*/30 * * * ? *)</tspan></text>
+    <text x="16" y="156" class="sans card-sub">• Operação: <tspan class="mono" font-weight="600">Install</tspan> + <tspan class="mono" font-weight="600">RebootIfNeeded</tspan></text>
+
+    <rect x="16" y="172" width="120" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+    <text x="76" y="196" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#047857">max = 1</text>
+    <text x="76" y="216" text-anchor="middle" class="sans" font-size="10" fill="#475569">Concurrency</text>
+
+    <rect x="148" y="172" width="120" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+    <text x="208" y="196" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#047857">max = 0</text>
+    <text x="208" y="216" text-anchor="middle" class="sans" font-size="10" fill="#475569">Errors (Fail-Fast)</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="936" y1="222" x2="968" y2="222" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald-ssm)" />
+
+  <!-- CARD 4: S3 Audit Logs -->
+  <g transform="translate(972, 98)">
+    <rect x="0" y="0" width="272" height="248" rx="14" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5" filter="url(#shadow-ssm)" />
+    <rect x="0" y="0" width="272" height="34" rx="14" fill="#F0F9FF" />
+    <rect x="0" y="20" width="272" height="14" fill="#F0F9FF" />
+    <line x1="0" y1="34" x2="272" y2="34" stroke="#BAE6FD" />
+    <text x="16" y="22" class="sans badge" fill="#0369A1">4. AUDITORIA &amp; LOGS S3</text>
+
+    <text x="16" y="60" class="sans card-title" fill="#0C4A6E">Bucket logs-bucket-nsse</text>
+    <text x="16" y="78" class="mono pill" fill="#0284C7">ssm.patching.association.logs.tf</text>
+
+    <line x1="16" y1="92" x2="256" y2="92" stroke="#E2E8F0" />
+    <text x="16" y="114" class="sans card-sub">• Prefixo de saída:</text>
+    <rect x="16" y="124" width="240" height="28" rx="7" fill="#F0F9FF" stroke="#BAE6FD" />
+    <text x="136" y="142" text-anchor="middle" class="mono pill" fill="#0369A1">s3://logs-bucket-nsse/patching-logs/</text>
+
+    <text x="16" y="174" class="sans card-sub">• Bucket Policy (Least Privilege):</text>
+    <text x="16" y="194" class="mono pill" fill="#0F172A">Principal: aws_iam_role.instance_role</text>
+    <text x="16" y="212" class="mono pill" fill="#0369A1">Action:    s3:PutObject (only)</text>
+  </g>
+
+  <!-- Bottom Note Bar -->
+  <g transform="translate(36, 368)">
+    <rect x="0" y="0" width="1208" height="40" rx="10" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="18" y="24" class="sans" font-size="11.5" fill="#334155">
+      <tspan font-weight="700" fill="#0F172A">Resiliência operacional:</tspan> Com <tspan class="mono" font-weight="600" fill="#047857">max_concurrency = 1</tspan> e <tspan class="mono" font-weight="600" fill="#047857">max_errors = 0</tspan>, o patching atua em uma instância por vez e interrompe imediatamente em caso de falha.
+    </text>
+  </g>
+
+  <text x="1244" y="428" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">docs/images/nsse-ssm-patching-flow.svg</text>
+</svg>
