@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" role="img" aria-label="Arquitetura Final Alvo do NSSE - Not-So-Simple E-commerce na AWS">
+  <defs>
+    <!-- Technical Canvas Dot Grid -->
+    <pattern id="dot-grid-target" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#CBD5E1" opacity="0.7" />
+    </pattern>
+
+    <!-- Subtle Card Shadow -->
+    <filter id="shadow-target" x="-4%" y="-5%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+
+    <!-- Arrowheads -->
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7" />
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+      .zone { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+      .card-t { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .card-s { font-size: 11px; font-weight: 500; fill: #475569; }
+      .pill { font-size: 10px; font-weight: 600; }
+      .step-c { font-size: 11px; font-weight: 800; fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1280" height="700" fill="#F8FAFC" rx="16" />
+  <rect width="1280" height="700" fill="url(#dot-grid-target)" rx="16" />
+  <rect x="0.75" y="0.75" width="1278.5" height="698.5" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(36, 26)">
+    <rect x="0" y="2" width="6" height="44" rx="3" fill="#7C3AED" />
+    <text x="18" y="22" class="sans title">NSSE · Arquitetura Final Alvo (Visão End-to-End na AWS)</text>
+    <text x="18" y="42" class="sans subtitle">Edge Global · Cluster Kubernetes (kubeadm) Production-Grade · Dados Gerenciados · Mensageria Assíncrona</text>
+
+    <!-- Legend -->
+    <g transform="translate(772, 10)">
+      <rect x="0" y="0" width="102" height="24" rx="12" fill="#F0F9FF" stroke="#BAE6FD" />
+      <circle cx="14" cy="12" r="4" fill="#0284C7" />
+      <text x="24" y="16" class="sans pill" fill="#0369A1">Edge &amp; DNS</text>
+
+      <rect x="110" y="0" width="108" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0" />
+      <circle cx="124" cy="12" r="4" fill="#059669" />
+      <text x="134" y="16" class="sans pill" fill="#047857">K8s &amp; Scale</text>
+
+      <rect x="226" y="0" width="102" height="24" rx="12" fill="#F5F3FF" stroke="#DDD6FE" />
+      <circle cx="240" cy="12" r="4" fill="#7C3AED" />
+      <text x="250" y="16" class="sans pill" fill="#5B21B6">Dados &amp; S3</text>
+
+      <rect x="336" y="0" width="108" height="24" rx="12" fill="#FFFBEB" stroke="#FDE68A" />
+      <circle cx="350" cy="12" r="4" fill="#D97706" />
+      <text x="360" y="16" class="sans pill" fill="#B45309">Mensageria</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- COLUMN 1: EDGE, DNS & SECURITY (LEFT)                               -->
+  <!-- =================================================================== -->
+  <g transform="translate(36, 98)">
+    <rect x="0" y="0" width="332" height="546" rx="14" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5" filter="url(#shadow-target)" />
+    <rect x="0" y="0" width="332" height="32" rx="14" fill="#F0F9FF" />
+    <rect x="0" y="18" width="332" height="14" fill="#F0F9FF" />
+    <line x1="0" y1="32" x2="332" y2="32" stroke="#BAE6FD" />
+    <text x="16" y="21" class="sans zone" fill="#0369A1">1–2. Borda, DNS, CDN &amp; Balanceamento</text>
+
+    <!-- ACM Card (Top) -->
+    <g transform="translate(16, 46)">
+      <rect x="0" y="0" width="300" height="58" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2" />
+      <text x="14" y="23" class="sans card-t" fill="#991B1B">AWS Certificate Manager (ACM)</text>
+      <text x="14" y="42" class="sans card-s">Certificados TLS/HTTPS para CloudFront e ELB</text>
+    </g>
+
+    <!-- Route 53 -->
+    <g transform="translate(16, 128)">
+      <rect x="0" y="0" width="300" height="62" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2" />
+      <text x="14" y="24" class="sans card-t" fill="#4C1D95">Amazon Route 53</text>
+      <text x="14" y="44" class="mono card-s" fill="#6D28D9">Hosted Zone · Resolução DNS pública</text>
+    </g>
+
+    <!-- Step 1 Badge + Arrow -->
+    <line x1="166" y1="190" x2="166" y2="220" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-sky)" />
+    <circle cx="144" cy="205" r="10" fill="#0F172A" />
+    <text x="144" y="209" text-anchor="middle" class="sans step-c">1</text>
+
+    <!-- CloudFront + WAF -->
+    <g transform="translate(16, 224)">
+      <rect x="0" y="0" width="300" height="86" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.4" />
+      <text x="14" y="24" class="sans card-t" fill="#0C4A6E">Amazon CloudFront (CDN)</text>
+      <text x="14" y="42" class="sans card-s">Distribuição global com cache de borda</text>
+      <rect x="14" y="52" width="272" height="24" rx="6" fill="#FEF2F2" stroke="#FCA5A5" />
+      <text x="24" y="68" class="sans pill" fill="#991B1B">Protegido por AWS WAF (Web Application Firewall)</text>
+    </g>
+
+    <!-- Step 2 Split Arrows -->
+    <line x1="106" y1="310" x2="106" y2="346" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-sky)" />
+    <line x1="230" y1="310" x2="230" y2="444" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-violet)" />
+    <circle cx="84" cy="328" r="10" fill="#0F172A" />
+    <text x="84" y="332" text-anchor="middle" class="sans step-c">2</text>
+
+    <!-- ELB Card -->
+    <g transform="translate(16, 350)">
+      <rect x="0" y="0" width="184" height="78" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4" />
+      <text x="12" y="23" class="sans card-t" fill="#0369A1">Elastic Load Balancing</text>
+      <text x="12" y="41" class="sans card-s">ALB / NLB (TLS via ACM)</text>
+      <text x="12" y="61" class="mono pill" fill="#0284C7">Tráfego dinâmico → K8s</text>
+    </g>
+
+    <!-- S3 Static Frontend Card -->
+    <g transform="translate(16, 448)">
+      <rect x="0" y="0" width="300" height="78" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" />
+      <text x="14" y="24" class="sans card-t" fill="#065F46">Amazon S3 (Static Site / Assets)</text>
+      <text x="14" y="43" class="sans card-s">Hospedagem do frontend estático (stack <tspan class="mono">site/</tspan>)</text>
+      <text x="14" y="62" class="sans card-s">Origem privada servida exclusivamente via CloudFront</text>
+    </g>
+
+    <!-- Dashed TLS arrow ACM -> CloudFront -->
+    <path d="M 316 75 L 325 75 L 325 256 L 316 256" fill="none" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- Step 3 Connector: ELB -> Kubernetes -->
+  <line x1="368" y1="487" x2="404" y2="487" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)" />
+  <circle cx="386" cy="467" r="10" fill="#0F172A" />
+  <text x="386" y="471" text-anchor="middle" class="sans step-c">3</text>
+
+  <!-- =================================================================== -->
+  <!-- COLUMN 2: COMPUTE, KUBERNETES (KUBEADM), AUTOSCALING & ECR          -->
+  <!-- =================================================================== -->
+  <g transform="translate(408, 98)">
+    <rect x="0" y="0" width="444" height="546" rx="14" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow-target)" />
+    <rect x="0" y="0" width="444" height="32" rx="14" fill="#ECFDF5" />
+    <rect x="0" y="18" width="444" height="14" fill="#ECFDF5" />
+    <line x1="0" y1="32" x2="444" y2="32" stroke="#A7F3D0" />
+    <text x="16" y="21" class="sans zone" fill="#047857">3–4. Observabilidade, Auto Scaling &amp; Kubernetes (kubeadm)</text>
+
+    <!-- CloudWatch + Metrics Insights -->
+    <g transform="translate(16, 46)">
+      <rect x="0" y="0" width="200" height="84" rx="10" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.2" />
+      <text x="12" y="23" class="sans card-t" fill="#9D174D">Amazon CloudWatch</text>
+      <text x="12" y="41" class="mono pill" fill="#BE185D">Metrics Insights &amp; Alarms</text>
+      <text x="12" y="60" class="sans card-s">Monitoramento de métricas e</text>
+      <text x="12" y="74" class="sans card-s">gatilhos dinâmicos de escala</text>
+    </g>
+
+    <!-- Arrow CloudWatch -> EC2 ASG -->
+    <line x1="216" y1="88" x2="238" y2="88" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
+
+    <!-- EC2 Auto Scaling -->
+    <g transform="translate(242, 46)">
+      <rect x="0" y="0" width="186" height="84" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+      <text x="12" y="23" class="sans card-t" fill="#92400E">EC2 Auto Scaling</text>
+      <text x="12" y="41" class="mono pill" fill="#B45309">Control Plane &amp; Workers</text>
+      <text x="12" y="60" class="sans card-s">Subnets privadas Multi-AZ</text>
+      <text x="12" y="74" class="sans card-s">Launch Templates + SSM</text>
+    </g>
+
+    <!-- Arrow ASG -> Cluster K8s -->
+    <line x1="335" y1="130" x2="335" y2="274" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-emerald)" />
+
+    <!-- Amazon ECR -->
+    <g transform="translate(16, 152)">
+      <rect x="0" y="0" width="200" height="72" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2" />
+      <text x="12" y="23" class="sans card-t" fill="#9A3412">Amazon ECR</text>
+      <text x="12" y="41" class="sans card-s">Elastic Container Registry</text>
+      <text x="12" y="59" class="mono pill" fill="#C2410C">Pull de imagens Docker</text>
+    </g>
+
+    <!-- Arrow ECR <-> K8s -->
+    <line x1="116" y1="224" x2="116" y2="274" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+
+    <!-- Kubeadm + Kubernetes Cluster Box -->
+    <g transform="translate(16, 278)">
+      <rect x="0" y="0" width="412" height="248" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
+      <rect x="0" y="0" width="412" height="32" rx="12" fill="#D1FAE5" />
+      <rect x="0" y="18" width="412" height="14" fill="#D1FAE5" />
+      <text x="14" y="21" class="sans card-t" fill="#065F46">Cluster Kubernetes · Bootstrap via kubeadm + Ansible</text>
+
+      <!-- Control Plane & Workers row -->
+      <rect x="14" y="44" width="186" height="78" rx="9" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
+      <text x="26" y="65" class="sans card-t" fill="#064E3B">Control Plane (EC2)</text>
+      <text x="26" y="83" class="mono pill" fill="#047857">kube-apiserver :6443</text>
+      <text x="26" y="101" class="sans card-s">Acesso via SSM Port Forward</text>
+
+      <rect x="212" y="44" width="186" height="78" rx="9" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
+      <text x="224" y="65" class="sans card-t" fill="#064E3B">Worker Nodes (EC2)</text>
+      <text x="224" y="83" class="mono pill" fill="#047857">Pods &amp; Microsserviços</text>
+      <text x="224" y="101" class="sans card-s">Main API · Invoice · Notificator</text>
+
+      <!-- Step 4 badge inside cluster -->
+      <circle cx="206" cy="83" r="10" fill="#0F172A" />
+      <text x="206" y="87" text-anchor="middle" class="sans step-c">4</text>
+
+      <!-- Operational Highlights -->
+      <rect x="14" y="136" width="384" height="96" rx="9" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2" />
+      <text x="26" y="158" class="sans card-t" fill="#065F46">Automação &amp; Operação Zero-Trust</text>
+      <text x="26" y="178" class="sans card-s">• Ansible Dynamic Inventory (<tspan class="mono">aws_ec2</tspan>) provisiona o cluster</text>
+      <text x="26" y="196" class="sans card-s">• SSM Session Manager &amp; Patch Manager ativos em toda a frota Debian</text>
+      <text x="26" y="214" class="sans card-s">• Integração direta com ECR, S3, Secrets Manager, Bancos e Mensageria</text>
+    </g>
+  </g>
+
+  <!-- Step 5 Connectors: Kubernetes -> Data & Messaging -->
+  <path d="M 852 396 L 888 396 L 888 242 L 908 242" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)" />
+  <path d="M 852 512 L 908 512" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
+  <circle cx="874" cy="396" r="10" fill="#0F172A" />
+  <text x="874" y="400" text-anchor="middle" class="sans step-c">5</text>
+  <circle cx="874" cy="512" r="10" fill="#0F172A" />
+  <text x="874" y="516" text-anchor="middle" class="sans step-c">5</text>
+
+  <!-- =================================================================== -->
+  <!-- COLUMN 3: DATA, SECRETS & ASYNC MESSAGING (RIGHT)                   -->
+  <!-- =================================================================== -->
+  <g transform="translate(912, 98)">
+    <!-- Top Block: Storage, Secrets & Databases -->
+    <rect x="0" y="0" width="332" height="310" rx="14" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow-target)" />
+    <rect x="0" y="0" width="332" height="32" rx="14" fill="#F5F3FF" />
+    <rect x="0" y="18" width="332" height="14" fill="#F5F3FF" />
+    <line x1="0" y1="32" x2="332" y2="32" stroke="#DDD6FE" />
+    <text x="16" y="21" class="sans zone" fill="#5B21B6">5A. Armazenamento, Segredos &amp; Bancos</text>
+
+    <!-- Amazon S3 (App Storage) -->
+    <g transform="translate(16, 44)">
+      <rect x="0" y="0" width="300" height="52" rx="9" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" />
+      <text x="12" y="21" class="sans card-t" fill="#065F46">Amazon S3 (Objetos &amp; Relatórios)</text>
+      <text x="12" y="39" class="sans card-s">Notas fiscais, relatórios e logs de auditoria</text>
+    </g>
+
+    <!-- AWS Secrets Manager -->
+    <g transform="translate(16, 108)">
+      <rect x="0" y="0" width="300" height="54" rx="9" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" />
+      <text x="12" y="21" class="sans card-t" fill="#991B1B">AWS Secrets Manager</text>
+      <text x="12" y="40" class="sans card-s">Gestão e rotação segura de credenciais de banco</text>
+    </g>
+
+    <!-- Aurora & DocumentDB -->
+    <g transform="translate(16, 174)">
+      <rect x="0" y="0" width="300" height="56" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2" />
+      <text x="12" y="22" class="sans card-t" fill="#4C1D95">Amazon Aurora</text>
+      <text x="12" y="41" class="sans card-s">Banco relacional gerenciado de alta performance</text>
+    </g>
+
+    <g transform="translate(16, 240)">
+      <rect x="0" y="0" width="300" height="56" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2" />
+      <text x="12" y="22" class="sans card-t" fill="#4C1D95">Amazon DocumentDB</text>
+      <text x="12" y="41" class="sans card-s">Banco orientado a documentos (MongoDB compat.)</text>
+    </g>
+
+    <!-- Bottom Block: Event-Driven Messaging -->
+    <g transform="translate(0, 328)">
+      <rect x="0" y="0" width="332" height="218" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" filter="url(#shadow-target)" />
+      <rect x="0" y="0" width="332" height="32" rx="14" fill="#FFFBEB" />
+      <rect x="0" y="18" width="332" height="14" fill="#FFFBEB" />
+      <line x1="0" y1="32" x2="332" y2="32" stroke="#FDE68A" />
+      <text x="16" y="21" class="sans zone" fill="#B45309">5B. Mensageria &amp; Fluxo Assíncrono</text>
+
+      <!-- Amazon SNS -->
+      <g transform="translate(16, 44)">
+        <rect x="0" y="0" width="300" height="54" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+        <text x="12" y="21" class="sans card-t" fill="#92400E">Amazon SNS (Pub/Sub · Fan-out)</text>
+        <text x="12" y="40" class="mono pill" fill="#B45309">OrderConfirmedTopic → eventos de pedido</text>
+      </g>
+
+      <!-- Amazon SQS -->
+      <g transform="translate(16, 108)">
+        <rect x="0" y="0" width="300" height="54" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
+        <text x="12" y="21" class="sans card-t" fill="#92400E">Amazon SQS (Filas + DLQ)</text>
+        <text x="12" y="40" class="mono pill" fill="#B45309">Invoice · EmailNotification · ProductStock</text>
+      </g>
+
+      <!-- Amazon SES -->
+      <g transform="translate(16, 172)">
+        <rect x="0" y="0" width="300" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+        <text x="12" y="21" class="sans card-s"><tspan font-weight="700" fill="#0F172A">Amazon SES:</tspan> envio transacional de e-mails</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="36" y="678" class="sans" font-size="11" fill="#64748B">Arquitetura alvo baseada no projeto Not-So-Simple E-commerce (Curso DevOps na Nuvem · AWS + Terraform + Ansible + kubeadm)</text>
+  <text x="1244" y="678" text-anchor="end" class="mono" font-size="11" fill="#64748B">docs/images/nsse-target-architecture.svg</text>
+</svg>

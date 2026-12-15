@@ -2,24 +2,25 @@
 
 ![Terraform](https://img.shields.io/badge/Terraform-%3E%201.11.0-7B42BC?logo=terraform&logoColor=white)
 ![AWS Provider](https://img.shields.io/badge/AWS%20Provider-~%3E%206.0-FF9900?logo=amazonaws&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Target-Kubernetes%20%28kubeadm%20%2B%20Ansible%29-326CE5?logo=kubernetes&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-Multi--AZ%20%7C%20Zero--Trust-0284C7)
-![Patching](https://img.shields.io/badge/Ops-AWS%20SSM%20Session%20%26%20Patch%20Manager-059669)
 
 > [!IMPORTANT]
 > **Autoria do Código e Uso de Inteligência Artificial**
 > - **Desenvolvimento Manual do Código**: Todo o código presente neste repositório (arquivos HCL/Terraform, configurações de infraestrutura e scripts Shell) está sendo escrito e desenvolvido **manualmente** pelo autor à medida que estuda e acompanha as aulas práticas.
 > - **Uso Estrito de LLM**: O uso de modelos de linguagem (LLM) neste repositório é restrito **exclusivamente** à geração e melhoria de documentação técnica, revisões gramaticais, elaboração de diagramas conceituais e estruturação pedagógica das anotações de estudo.
 
-Repositório dedicado ao provisionamento e gerenciamento da infraestrutura em nuvem na **Amazon Web Services (AWS)** utilizando **Terraform** para o projeto **NSSE (Not-So-Simple E-commerce)**.
+Repositório dedicado ao provisionamento e gerenciamento da infraestrutura em nuvem na **Amazon Web Services (AWS)** para o projeto **NSSE (Not-So-Simple E-commerce)**, desenvolvido passo a passo com **Terraform** e, nas etapas finais, **Ansible** para bootstrap de um **Cluster Kubernetes Production-Grade com `kubeadm`**.
 
-O código-fonte da aplicação de e-commerce será versionado e integrado a esta infraestrutura em etapas futuras.
+O projeto acompanha e tem como referência de entrega final o repositório do curso [kenerry-serain/not-so-simple-ecommerce-iac](https://github.com/kenerry-serain/not-so-simple-ecommerce-iac/), incorporando modernizações ao longo do caminho (como *state locking* nativo do S3 via `use_lockfile = true` no Terraform `> 1.11.0` e AWS Provider `~> 6.0`).
 
 ---
 
 ## Sumário
 
-- [Visão Geral da Arquitetura](#-visão-geral-da-arquitetura)
-- [Stacks Terraform e Estados Isolados](#-stacks-terraform-e-estados-isolados)
+- [Arquitetura Final Alvo (Visão End-to-End)](#-arquitetura-final-alvo-visão-end-to-end)
+- [Arquitetura Implementada Atualmente](#-arquitetura-implementada-atualmente)
+- [Roadmap de Evolução e Stacks Terraform](#-roadmap-de-evolução-e-stacks-terraform)
 - [Estrutura do Repositório](#-estrutura-do-repositório)
 - [Como Executar o Projeto](#-como-executar-o-projeto)
 - [Segurança, Governança e Patching Automatizado](#-segurança-governança-e-patching-automatizado)
@@ -27,24 +28,43 @@ O código-fonte da aplicação de e-commerce será versionado e integrado a esta
 
 ---
 
-## 🏛️ Visão Geral da Arquitetura
+## 🎯 Arquitetura Final Alvo (Visão End-to-End)
 
-A infraestrutura foi projetada seguindo pilares de **isolamento de estado (*blast radius* reduzido)**, **alta disponibilidade Multi-AZ**, **Zero-Trust operacional (sem SSH exposto)**, **escalabilidade via Auto Scaling Groups** e **patching automatizado com auditoria em S3**:
+Ao final do projeto, a infraestrutura na AWS sustentará todo o ecossistema do e-commerce de forma escalável, segura e orientada a eventos, dividida em **5 fluxos principais**:
 
-![Arquitetura de Infraestrutura AWS do NSSE](docs/images/nsse-architecture-overview.svg)
+![Arquitetura Final Alvo do NSSE na AWS](docs/images/nsse-target-architecture.svg)
+
+1. **DNS & Borda Segura**: **Amazon Route 53** (Hosted Zone) direciona o tráfego para o **Amazon CloudFront**, protegido por **AWS WAF** e certificados TLS gerenciados pelo **AWS Certificate Manager (ACM)**.
+2. **Entrega Estática & Balanceamento**: O CloudFront serve o frontend estático diretamente de um bucket **Amazon S3** privado e encaminha requisições dinâmicas para o **Elastic Load Balancing (ELB)** (também protegido via ACM).
+3. **Compute, Observabilidade & Kubernetes (`kubeadm`)**: O ELB distribui tráfego para as instâncias **EC2** em **Auto Scaling Groups** (monitoradas e escaladas com **Amazon CloudWatch + Metrics Insights**), onde o **Ansible** (via inventário dinâmico `aws_ec2`) provisiona o cluster **Kubernetes (`kubeadm`)**.
+4. **Container Registry & Workloads**: Os nós do cluster realizam pull das imagens dos microsserviços (`Main API`, `InvoiceGenerator`, `Notificator`) diretamente do **Amazon ECR**.
+5. **Dados, Segredos & Mensageria Assíncrona**:
+   - **Armazenamento & Bancos**: **Amazon S3** (relatórios, notas fiscais e logs), **AWS Secrets Manager** (credenciais rotacionáveis), **Amazon Aurora** (relacional) e **Amazon DocumentDB** (compatível com MongoDB).
+   - **Eventos & Filas (Order Confirmed Flow)**: **Amazon SNS** (`OrderConfirmedTopic`) em padrão *fan-out* para filas **Amazon SQS** (`InvoiceQueue`, `EmailNotificationQueue`, `ProductStockQueue`) com suporte a DLQ e envio transacional via **Amazon SES**.
 
 ---
 
-## 🧱 Stacks Terraform e Estados Isolados
+## 🏛️ Arquitetura Implementada Atualmente
 
-Cada camada possui seu próprio diretório raiz e arquivo `.tfstate` remoto no Amazon S3 com criptografia (`encrypt = true`) e *state locking* nativo (`use_lockfile = true`), evitando acoplamento indesejado entre domínios:
+Abaixo está o recorte exato da infraestrutura **já codificada neste repositório** (`backend/`, `network/`, `server/` e scaffold de `serverless/`), com foco em isolamento de estado, alta disponibilidade Multi-AZ, Zero-Trust via AWS SSM e automação de patching:
 
-| Ordem | Stack | Chave de Estado Remoto (`S3`) | Principais Recursos Provisionados | Status |
+![Arquitetura Implementada Atualmente no NSSE](docs/images/nsse-architecture-overview.svg)
+
+---
+
+## 🗺️ Roadmap de Evolução e Stacks Terraform
+
+Cada camada mantém seu próprio arquivo `.tfstate` remoto no Amazon S3 (`encrypt = true` e `use_lockfile = true`), isolando o raio de impacto (*blast radius*) entre domínios:
+
+| Ordem | Camada / Stack | Estado Remoto (`S3`) | Recursos e Escopo | Status |
 | :---: | :--- | :--- | :--- | :--- |
-| **01** | [`backend/`](backend/) | `prod/main.tfstate` | Configuração do Remote Backend S3, `use_lockfile`, provider AWS com `STS AssumeRole` e `default_tags`. | Ativo |
-| **02** | [`network/`](network/) | `prod/network.tfstate` | VPC (`10.0.0.0/24`), Internet Gateway, 2 Subnets Públicas + 2 Subnets Privadas (`us-east-1a` / `us-east-1b`), Elastic IPs, 2 NAT Gateways e Route Tables. | Ativo |
-| **03** | [`server/`](server/) | `prod/server.tfstate` | Data Sources (VPC, Subnets, AMI Debian), módulo reutilizável `modules/ec2` (Launch Templates + ASGs Control Plane & Worker), IAM Instance Profile, Key Pair TLS, Security Groups e SSM Patch Manager + Bucket S3 de logs. | Ativo |
-| **04** | [`serverless/`](serverless/) | `prod/serverless.tfstate` | Fundação da camada serverless (remote state e provider AWS configurados), preparada para evolução com mensageria assíncrona e eventos (SQS/SNS/EventBridge). | Em evolução |
+| **01** | [`backend/`](backend/) | `prod/main.tfstate` | Remote Backend S3 com `use_lockfile = true`, provider AWS (`~> 6.0`), `STS AssumeRole` e `default_tags`. | ✅ Concluído |
+| **02** | [`network/`](network/) | `prod/network.tfstate` | VPC (`10.0.0.0/24`), Internet Gateway, 2 Subnets Públicas + 2 Privadas (`us-east-1a` / `us-east-1b`), Elastic IPs, 2 NAT Gateways e Route Tables. | ✅ Concluído |
+| **03** | [`server/`](server/) | `prod/server.tfstate` | Data Sources (VPC, Subnets, AMI Debian), módulo reutilizável `modules/ec2` (Launch Templates + ASGs Control Plane & Worker), IAM Instance Profile, Key Pair TLS, Security Groups e SSM Patch Manager + S3 Logs (`logs-bucket-nsse`). | ✅ Concluído |
+| **04** | [`serverless/`](serverless/) | `prod/serverless.tfstate` | Fundação de backend remoto e provider AWS prontos; evolução para mensageria (**SQS**, **SNS**, **SES**), bancos (**Aurora**, **DocumentDB**), **Secrets Manager**, **S3** e **Lambdas**. | 🚧 Em andamento |
+| **05** | `site/` | `prod/site.tfstate` | Hospedagem de frontend estático em **S3**, distribuição global **CloudFront**, **AWS WAF**, **ACM** e apontamento DNS no **Route 53**. | 📋 Planejado |
+| **06** | `observability/` | `prod/observability.tfstate` | Dashboards, alarmes e métricas avançadas com **Amazon CloudWatch** e **Metrics Insights** integrados ao Auto Scaling. | 📋 Planejado |
+| **07** | `ansible/` | *(Inventário dinâmico `aws_ec2`)* | Playbooks e roles para bootstrap do cluster **Kubernetes (`kubeadm`)** nas EC2 privadas e acesso local ao `kube-apiserver` via **SSM Port Forwarding (`6443`)**. | 📋 Planejado |
 
 ---
 
@@ -99,16 +119,17 @@ nsse-iac/
 │   ├── variables.tf
 │   └── terraform.tfvars.example
 │
-├── serverless/                             # 04. Camada Serverless e Mensageria (em evolução)
+├── serverless/                             # 04. Camada Serverless e Mensageria (em andamento)
 │   ├── main.tf                             # Backend s3 (prod/serverless.tfstate) e provider AWS
 │   ├── variables.tf                        # Variáveis de região, assume_role, tags e remote_backend
 │   └── outputs.tf                          # Outputs da camada serverless
 │
 ├── docs/
 │   └── images/                             # Diagramas técnicos padronizados em estilo canvas (SVG)
-│       ├── nsse-architecture-overview.svg
-│       ├── nsse-provisioning-pipeline.svg
-│       └── nsse-ssm-patching-flow.svg
+│       ├── nsse-target-architecture.svg    # Arquitetura final alvo (5 fluxos end-to-end)
+│       ├── nsse-architecture-overview.svg  # Arquitetura atualmente implementada
+│       ├── nsse-provisioning-pipeline.svg  # Ordem de execução das stacks Terraform
+│       └── nsse-ssm-patching-flow.svg      # Fluxo de Patch Management e auditoria S3
 │
 └── notes/                                  # Caderno de Estudos, Arquitetura e Diagramas (Obsidian)
     ├── terraform.md
@@ -127,8 +148,8 @@ nsse-iac/
 ### Pré-requisitos
 
 - [Terraform](https://developer.hashicorp.com/terraform/downloads) instalado (versão `> 1.11.0`, requerida para `use_lockfile = true` no backend S3).
-- [AWS CLI](https://aws.amazon.com/cli/) configurado com credenciais ou perfil autorizado a realizar `sts:AssumeRole`.
-- [Session Manager Plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) (opcional, recomendado para acessar as instâncias EC2 privadas via terminal sem SSH).
+- [AWS CLI](https://aws.amazon.com/cli/) configurado com credenciais ou perfil autorizado a realizar `sts:AssumeRole` (com `ExternalId`).
+- [Session Manager Plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) (recomendado para acesso interativo às EC2 privadas e futuro *port forwarding* do `kube-apiserver`).
 - Bucket S3 de estado remoto previamente criado na conta AWS de destino.
 
 ### Ordem de Provisionamento
@@ -138,8 +159,6 @@ Para respeitar as dependências entre camadas (como a leitura da VPC e das subne
 ![Ordem de Provisionamento das Stacks Terraform](docs/images/nsse-provisioning-pipeline.svg)
 
 #### 1. Camada de Backend (`backend/`)
-
-Valida e inicializa a base do estado remoto e autenticação com `AssumeRole`.
 
 ```bash
 cd backend
@@ -152,8 +171,6 @@ terraform apply
 
 #### 2. Camada de Rede (`network/`)
 
-Provisiona a VPC `10.0.0.0/24`, Internet Gateway, subnets públicas e privadas em `us-east-1a` e `us-east-1b`, Elastic IPs, NAT Gateways e tabelas de rotas.
-
 ```bash
 cd ../network
 cp terraform.tfvars.example terraform.tfvars
@@ -165,8 +182,6 @@ terraform apply
 
 #### 3. Camada de Servidores e Patching (`server/`)
 
-Descobre a VPC e as subnets privadas via *Data Sources*, busca a AMI Debian, provisiona os Launch Templates e Auto Scaling Groups (Control Plane e Workers), configura o IAM Instance Profile, injeta o SSM Agent via `user_data` e ativa o ciclo de Patch Management com auditoria em S3.
-
 ```bash
 cd ../server
 cp terraform.tfvars.example terraform.tfvars
@@ -176,9 +191,7 @@ terraform plan
 terraform apply
 ```
 
-#### 4. Camada Serverless (`serverless/`) — *Em evolução*
-
-Atualmente contém a estrutura inicial de backend remoto (`prod/serverless.tfstate`) e provider AWS, pronta para receber os recursos de mensageria e processamento assíncrono nas próximas aulas.
+#### 4. Camada Serverless (`serverless/`) — *Em andamento*
 
 ```bash
 cd ../serverless
@@ -193,6 +206,10 @@ Com a stack `server/` provisionada, conecte-se às instâncias privadas diretame
 ```bash
 aws ssm start-session --target <instance-id> --region us-east-1
 ```
+
+### Ordem de Destruição (Teardown)
+
+Para destruir o ambiente sem quebrar dependências entre camadas, execute o `terraform destroy` na **ordem inversa** (`serverless/` → `server/` → `network/`).
 
 ---
 
