@@ -1,298 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" role="img" aria-label="Arquitetura Final Alvo do NSSE - Not-So-Simple E-commerce na AWS">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="NSSE — Arquitetura Final Alvo End-to-End na AWS">
   <defs>
-    <!-- Technical Canvas Dot Grid -->
-    <pattern id="dot-grid-target" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="#CBD5E1" opacity="0.7" />
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#DFDCD2"/>
     </pattern>
-
-    <!-- Subtle Card Shadow -->
-    <filter id="shadow-target" x="-4%" y="-5%" width="108%" height="114%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06" />
-    </filter>
-
-    <!-- Arrowheads -->
-    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7" />
-    </marker>
-    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
-    </marker>
-    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED" />
-    </marker>
-    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706" />
-    </marker>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B" />
-    </marker>
-
-    <style>
-      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      .title { font-size: 21px; font-weight: 700; fill: #0F172A; }
-      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
-      .zone { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-      .card-t { font-size: 13px; font-weight: 700; fill: #0F172A; }
-      .card-s { font-size: 11px; font-weight: 500; fill: #475569; }
-      .pill { font-size: 10px; font-weight: 600; }
-      .step-c { font-size: 11px; font-weight: 800; fill: #FFFFFF; }
-    </style>
   </defs>
 
-  <!-- Canvas Background -->
-  <rect width="1280" height="700" fill="#F8FAFC" rx="16" />
-  <rect width="1280" height="700" fill="url(#dot-grid-target)" rx="16" />
-  <rect x="0.75" y="0.75" width="1278.5" height="698.5" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="16" />
+  <style>
+    .h1 { font-family: 'Segoe Print', 'Comic Sans MS', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 27px; fill: #1E293B; }
+    .h2 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 15px; fill: #64748B; }
+    .pill { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 13.5px; }
+    .node-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 17px; fill: #1E293B; }
+    .node-title-sm { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 15px; fill: #1E293B; }
+    .node-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 13.5px; fill: #475569; }
+    .edge { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 12.5px; fill: #475569; }
+  </style>
 
-  <!-- Header -->
-  <g transform="translate(36, 26)">
-    <rect x="0" y="2" width="6" height="44" rx="3" fill="#7C3AED" />
-    <text x="18" y="22" class="sans title">NSSE · Arquitetura Final Alvo (Visão End-to-End na AWS)</text>
-    <text x="18" y="42" class="sans subtitle">Edge Global · Cluster Kubernetes (kubeadm) Production-Grade · Dados Gerenciados · Mensageria Assíncrona</text>
+  <rect width="1280" height="800" fill="#FDFCF8"/>
+  <rect width="1280" height="800" fill="url(#dotGrid)"/>
 
-    <!-- Legend -->
-    <g transform="translate(772, 10)">
-      <rect x="0" y="0" width="102" height="24" rx="12" fill="#F0F9FF" stroke="#BAE6FD" />
-      <circle cx="14" cy="12" r="4" fill="#0284C7" />
-      <text x="24" y="16" class="sans pill" fill="#0369A1">Edge &amp; DNS</text>
-
-      <rect x="110" y="0" width="108" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0" />
-      <circle cx="124" cy="12" r="4" fill="#059669" />
-      <text x="134" y="16" class="sans pill" fill="#047857">K8s &amp; Scale</text>
-
-      <rect x="226" y="0" width="102" height="24" rx="12" fill="#F5F3FF" stroke="#DDD6FE" />
-      <circle cx="240" cy="12" r="4" fill="#7C3AED" />
-      <text x="250" y="16" class="sans pill" fill="#5B21B6">Dados &amp; S3</text>
-
-      <rect x="336" y="0" width="108" height="24" rx="12" fill="#FFFBEB" stroke="#FDE68A" />
-      <circle cx="350" cy="12" r="4" fill="#D97706" />
-      <text x="360" y="16" class="sans pill" fill="#B45309">Mensageria</text>
-    </g>
-  </g>
-
-  <!-- =================================================================== -->
-  <!-- COLUMN 1: EDGE, DNS & SECURITY (LEFT)                               -->
-  <!-- =================================================================== -->
-  <g transform="translate(36, 98)">
-    <rect x="0" y="0" width="332" height="546" rx="14" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5" filter="url(#shadow-target)" />
-    <rect x="0" y="0" width="332" height="32" rx="14" fill="#F0F9FF" />
-    <rect x="0" y="18" width="332" height="14" fill="#F0F9FF" />
-    <line x1="0" y1="32" x2="332" y2="32" stroke="#BAE6FD" />
-    <text x="16" y="21" class="sans zone" fill="#0369A1">1–2. Borda, DNS, CDN &amp; Balanceamento</text>
-
-    <!-- ACM Card (Top) -->
-    <g transform="translate(16, 46)">
-      <rect x="0" y="0" width="300" height="58" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2" />
-      <text x="14" y="23" class="sans card-t" fill="#991B1B">AWS Certificate Manager (ACM)</text>
-      <text x="14" y="42" class="sans card-s">Certificados TLS/HTTPS para CloudFront e ELB</text>
-    </g>
-
-    <!-- Route 53 -->
-    <g transform="translate(16, 128)">
-      <rect x="0" y="0" width="300" height="62" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2" />
-      <text x="14" y="24" class="sans card-t" fill="#4C1D95">Amazon Route 53</text>
-      <text x="14" y="44" class="mono card-s" fill="#6D28D9">Hosted Zone · Resolução DNS pública</text>
-    </g>
-
-    <!-- Step 1 Badge + Arrow -->
-    <line x1="166" y1="190" x2="166" y2="220" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-sky)" />
-    <circle cx="144" cy="205" r="10" fill="#0F172A" />
-    <text x="144" y="209" text-anchor="middle" class="sans step-c">1</text>
-
-    <!-- CloudFront + WAF -->
-    <g transform="translate(16, 224)">
-      <rect x="0" y="0" width="300" height="86" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.4" />
-      <text x="14" y="24" class="sans card-t" fill="#0C4A6E">Amazon CloudFront (CDN)</text>
-      <text x="14" y="42" class="sans card-s">Distribuição global com cache de borda</text>
-      <rect x="14" y="52" width="272" height="24" rx="6" fill="#FEF2F2" stroke="#FCA5A5" />
-      <text x="24" y="68" class="sans pill" fill="#991B1B">Protegido por AWS WAF (Web Application Firewall)</text>
-    </g>
-
-    <!-- Step 2 Split Arrows -->
-    <line x1="106" y1="310" x2="106" y2="346" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-sky)" />
-    <line x1="230" y1="310" x2="230" y2="444" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-violet)" />
-    <circle cx="84" cy="328" r="10" fill="#0F172A" />
-    <text x="84" y="332" text-anchor="middle" class="sans step-c">2</text>
-
-    <!-- ELB Card -->
-    <g transform="translate(16, 350)">
-      <rect x="0" y="0" width="184" height="78" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4" />
-      <text x="12" y="23" class="sans card-t" fill="#0369A1">Elastic Load Balancing</text>
-      <text x="12" y="41" class="sans card-s">ALB / NLB (TLS via ACM)</text>
-      <text x="12" y="61" class="mono pill" fill="#0284C7">Tráfego dinâmico → K8s</text>
-    </g>
-
-    <!-- S3 Static Frontend Card -->
-    <g transform="translate(16, 448)">
-      <rect x="0" y="0" width="300" height="78" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" />
-      <text x="14" y="24" class="sans card-t" fill="#065F46">Amazon S3 (Static Site / Assets)</text>
-      <text x="14" y="43" class="sans card-s">Hospedagem do frontend estático (stack <tspan class="mono">site/</tspan>)</text>
-      <text x="14" y="62" class="sans card-s">Origem privada servida exclusivamente via CloudFront</text>
-    </g>
-
-    <!-- Dashed TLS arrow ACM -> CloudFront -->
-    <path d="M 316 75 L 325 75 L 325 256 L 316 256" fill="none" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 3" />
-  </g>
-
-  <!-- Step 3 Connector: ELB -> Kubernetes -->
-  <line x1="368" y1="487" x2="404" y2="487" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)" />
-  <circle cx="386" cy="467" r="10" fill="#0F172A" />
-  <text x="386" y="471" text-anchor="middle" class="sans step-c">3</text>
-
-  <!-- =================================================================== -->
-  <!-- COLUMN 2: COMPUTE, KUBERNETES (KUBEADM), AUTOSCALING & ECR          -->
-  <!-- =================================================================== -->
-  <g transform="translate(408, 98)">
-    <rect x="0" y="0" width="444" height="546" rx="14" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow-target)" />
-    <rect x="0" y="0" width="444" height="32" rx="14" fill="#ECFDF5" />
-    <rect x="0" y="18" width="444" height="14" fill="#ECFDF5" />
-    <line x1="0" y1="32" x2="444" y2="32" stroke="#A7F3D0" />
-    <text x="16" y="21" class="sans zone" fill="#047857">3–4. Observabilidade, Auto Scaling &amp; Kubernetes (kubeadm)</text>
-
-    <!-- CloudWatch + Metrics Insights -->
-    <g transform="translate(16, 46)">
-      <rect x="0" y="0" width="200" height="84" rx="10" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.2" />
-      <text x="12" y="23" class="sans card-t" fill="#9D174D">Amazon CloudWatch</text>
-      <text x="12" y="41" class="mono pill" fill="#BE185D">Metrics Insights &amp; Alarms</text>
-      <text x="12" y="60" class="sans card-s">Monitoramento de métricas e</text>
-      <text x="12" y="74" class="sans card-s">gatilhos dinâmicos de escala</text>
-    </g>
-
-    <!-- Arrow CloudWatch -> EC2 ASG -->
-    <line x1="216" y1="88" x2="238" y2="88" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
-
-    <!-- EC2 Auto Scaling -->
-    <g transform="translate(242, 46)">
-      <rect x="0" y="0" width="186" height="84" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
-      <text x="12" y="23" class="sans card-t" fill="#92400E">EC2 Auto Scaling</text>
-      <text x="12" y="41" class="mono pill" fill="#B45309">Control Plane &amp; Workers</text>
-      <text x="12" y="60" class="sans card-s">Subnets privadas Multi-AZ</text>
-      <text x="12" y="74" class="sans card-s">Launch Templates + SSM</text>
-    </g>
-
-    <!-- Arrow ASG -> Cluster K8s -->
-    <line x1="335" y1="130" x2="335" y2="274" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-emerald)" />
-
-    <!-- Amazon ECR -->
-    <g transform="translate(16, 152)">
-      <rect x="0" y="0" width="200" height="72" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2" />
-      <text x="12" y="23" class="sans card-t" fill="#9A3412">Amazon ECR</text>
-      <text x="12" y="41" class="sans card-s">Elastic Container Registry</text>
-      <text x="12" y="59" class="mono pill" fill="#C2410C">Pull de imagens Docker</text>
-    </g>
-
-    <!-- Arrow ECR <-> K8s -->
-    <line x1="116" y1="224" x2="116" y2="274" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
-
-    <!-- Kubeadm + Kubernetes Cluster Box -->
-    <g transform="translate(16, 278)">
-      <rect x="0" y="0" width="412" height="248" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
-      <rect x="0" y="0" width="412" height="32" rx="12" fill="#D1FAE5" />
-      <rect x="0" y="18" width="412" height="14" fill="#D1FAE5" />
-      <text x="14" y="21" class="sans card-t" fill="#065F46">Cluster Kubernetes · Bootstrap via kubeadm + Ansible</text>
-
-      <!-- Control Plane & Workers row -->
-      <rect x="14" y="44" width="186" height="78" rx="9" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
-      <text x="26" y="65" class="sans card-t" fill="#064E3B">Control Plane (EC2)</text>
-      <text x="26" y="83" class="mono pill" fill="#047857">kube-apiserver :6443</text>
-      <text x="26" y="101" class="sans card-s">Acesso via SSM Port Forward</text>
-
-      <rect x="212" y="44" width="186" height="78" rx="9" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
-      <text x="224" y="65" class="sans card-t" fill="#064E3B">Worker Nodes (EC2)</text>
-      <text x="224" y="83" class="mono pill" fill="#047857">Pods &amp; Microsserviços</text>
-      <text x="224" y="101" class="sans card-s">Main API · Invoice · Notificator</text>
-
-      <!-- Step 4 badge inside cluster -->
-      <circle cx="206" cy="83" r="10" fill="#0F172A" />
-      <text x="206" y="87" text-anchor="middle" class="sans step-c">4</text>
-
-      <!-- Operational Highlights -->
-      <rect x="14" y="136" width="384" height="96" rx="9" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2" />
-      <text x="26" y="158" class="sans card-t" fill="#065F46">Automação &amp; Operação Zero-Trust</text>
-      <text x="26" y="178" class="sans card-s">• Ansible Dynamic Inventory (<tspan class="mono">aws_ec2</tspan>) provisiona o cluster</text>
-      <text x="26" y="196" class="sans card-s">• SSM Session Manager &amp; Patch Manager ativos em toda a frota Debian</text>
-      <text x="26" y="214" class="sans card-s">• Integração direta com ECR, S3, Secrets Manager, Bancos e Mensageria</text>
-    </g>
-  </g>
-
-  <!-- Step 5 Connectors: Kubernetes -> Data & Messaging -->
-  <path d="M 852 396 L 888 396 L 888 242 L 908 242" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)" />
-  <path d="M 852 512 L 908 512" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)" />
-  <circle cx="874" cy="396" r="10" fill="#0F172A" />
-  <text x="874" y="400" text-anchor="middle" class="sans step-c">5</text>
-  <circle cx="874" cy="512" r="10" fill="#0F172A" />
-  <text x="874" y="516" text-anchor="middle" class="sans step-c">5</text>
-
-  <!-- =================================================================== -->
-  <!-- COLUMN 3: DATA, SECRETS & ASYNC MESSAGING (RIGHT)                   -->
-  <!-- =================================================================== -->
-  <g transform="translate(912, 98)">
-    <!-- Top Block: Storage, Secrets & Databases -->
-    <rect x="0" y="0" width="332" height="310" rx="14" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow-target)" />
-    <rect x="0" y="0" width="332" height="32" rx="14" fill="#F5F3FF" />
-    <rect x="0" y="18" width="332" height="14" fill="#F5F3FF" />
-    <line x1="0" y1="32" x2="332" y2="32" stroke="#DDD6FE" />
-    <text x="16" y="21" class="sans zone" fill="#5B21B6">5A. Armazenamento, Segredos &amp; Bancos</text>
-
-    <!-- Amazon S3 (App Storage) -->
-    <g transform="translate(16, 44)">
-      <rect x="0" y="0" width="300" height="52" rx="9" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" />
-      <text x="12" y="21" class="sans card-t" fill="#065F46">Amazon S3 (Objetos &amp; Relatórios)</text>
-      <text x="12" y="39" class="sans card-s">Notas fiscais, relatórios e logs de auditoria</text>
-    </g>
-
-    <!-- AWS Secrets Manager -->
-    <g transform="translate(16, 108)">
-      <rect x="0" y="0" width="300" height="54" rx="9" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" />
-      <text x="12" y="21" class="sans card-t" fill="#991B1B">AWS Secrets Manager</text>
-      <text x="12" y="40" class="sans card-s">Gestão e rotação segura de credenciais de banco</text>
-    </g>
-
-    <!-- Aurora & DocumentDB -->
-    <g transform="translate(16, 174)">
-      <rect x="0" y="0" width="300" height="56" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2" />
-      <text x="12" y="22" class="sans card-t" fill="#4C1D95">Amazon Aurora</text>
-      <text x="12" y="41" class="sans card-s">Banco relacional gerenciado de alta performance</text>
-    </g>
-
-    <g transform="translate(16, 240)">
-      <rect x="0" y="0" width="300" height="56" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2" />
-      <text x="12" y="22" class="sans card-t" fill="#4C1D95">Amazon DocumentDB</text>
-      <text x="12" y="41" class="sans card-s">Banco orientado a documentos (MongoDB compat.)</text>
-    </g>
-
-    <!-- Bottom Block: Event-Driven Messaging -->
-    <g transform="translate(0, 328)">
-      <rect x="0" y="0" width="332" height="218" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" filter="url(#shadow-target)" />
-      <rect x="0" y="0" width="332" height="32" rx="14" fill="#FFFBEB" />
-      <rect x="0" y="18" width="332" height="14" fill="#FFFBEB" />
-      <line x1="0" y1="32" x2="332" y2="32" stroke="#FDE68A" />
-      <text x="16" y="21" class="sans zone" fill="#B45309">5B. Mensageria &amp; Fluxo Assíncrono</text>
-
-      <!-- Amazon SNS -->
-      <g transform="translate(16, 44)">
-        <rect x="0" y="0" width="300" height="54" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
-        <text x="12" y="21" class="sans card-t" fill="#92400E">Amazon SNS (Pub/Sub · Fan-out)</text>
-        <text x="12" y="40" class="mono pill" fill="#B45309">OrderConfirmedTopic → eventos de pedido</text>
-      </g>
-
-      <!-- Amazon SQS -->
-      <g transform="translate(16, 108)">
-        <rect x="0" y="0" width="300" height="54" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" />
-        <text x="12" y="21" class="sans card-t" fill="#92400E">Amazon SQS (Filas + DLQ)</text>
-        <text x="12" y="40" class="mono pill" fill="#B45309">Invoice · EmailNotification · ProductStock</text>
-      </g>
-
-      <!-- Amazon SES -->
-      <g transform="translate(16, 172)">
-        <rect x="0" y="0" width="300" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
-        <text x="12" y="21" class="sans card-s"><tspan font-weight="700" fill="#0F172A">Amazon SES:</tspan> envio transacional de e-mails</text>
-      </g>
-    </g>
-  </g>
-
-  <!-- Footer -->
-  <text x="36" y="678" class="sans" font-size="11" fill="#64748B">Arquitetura alvo baseada no projeto Not-So-Simple E-commerce (Curso DevOps na Nuvem · AWS + Terraform + Ansible + kubeadm)</text>
-  <text x="1244" y="678" text-anchor="end" class="mono" font-size="11" fill="#64748B">docs/images/nsse-target-architecture.svg</text>
+  <text x="56" y="62" class="h1">NSSE IaC — Arquitetura Alvo na AWS</text>
+  <text x="56" y="92" class="h2">Infraestrutura modular de e-commerce em 7 camadas Terraform: Borda, Kubernetes kubeadm, Bancos e Mensageria</text>
+  <path d="M 56.0 70.3 C 164.5 69.9, 273.0 70.1, 365.7 68.9" fill="none" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="55.5" y="168.0" width="280" height="444" rx="18" fill="#E0F2FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 74.7 168.6 Q 196.2 169.2, 317.9 168.2 Q 335.3 168.2, 336.2 185.7 Q 337.1 389.5, 335.1 593.3 Q 336.6 612.0, 317.6 612.2 Q 195.8 612.2, 74.5 611.6 Q 56.1 611.9, 55.7 594.2 Q 56.3 390.0, 56.0 186.9 Q 56.0 167.9, 74.5 168.1" fill="none" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 74.6 168.5 Q 196.0 168.9, 318.2 168.5 Q 335.7 167.8, 336.0 186.7 Q 336.2 390.3, 335.8 594.0 Q 336.1 612.0, 317.9 612.3 Q 195.7 612.7, 73.8 611.3 Q 55.9 612.4, 55.4 594.5 Q 56.9 389.9, 56.7 186.4 Q 55.7 168.0, 73.4 167.5" fill="none" stroke="#0284C7" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="74.6" y="151.7" width="172" height="32" rx="16" fill="#BAE6FD" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_152_172_32_553"><rect x="74" y="152" width="172" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_74_152_172_32_553)"><line x1="41.6" y1="188.0" x2="66.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="52.9" y1="188.0" x2="77.1" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="64.4" y1="188.0" x2="87.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="75.1" y1="188.0" x2="98.9" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="85.4" y1="188.0" x2="110.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="96.2" y1="188.0" x2="121.8" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="108.6" y1="188.0" x2="131.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="119.6" y1="188.0" x2="142.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="130.0" y1="188.0" x2="154.0" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="141.8" y1="188.0" x2="164.2" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="152.3" y1="188.0" x2="175.7" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="163.5" y1="188.0" x2="186.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="174.6" y1="188.0" x2="197.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="185.6" y1="188.0" x2="208.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="195.5" y1="188.0" x2="220.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="207.2" y1="188.0" x2="230.8" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="217.4" y1="188.0" x2="242.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="228.4" y1="188.0" x2="253.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="240.8" y1="188.0" x2="263.2" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="250.8" y1="188.0" x2="275.2" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="262.8" y1="188.0" x2="285.2" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="273.5" y1="188.0" x2="296.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 89.8 151.5 Q 160.2 151.5, 229.5 151.4 Q 245.8 152.5, 246.6 167.4 Q 245.9 167.7, 245.6 168.1 Q 246.5 183.6, 230.0 184.3 Q 159.8 184.4, 89.6 184.5 Q 73.9 184.0, 74.1 167.6 Q 74.2 167.6, 73.7 167.6 Q 73.8 152.4, 90.3 152.1" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 89.9 152.5 Q 160.3 152.4, 229.9 151.7 Q 246.1 151.8, 246.1 167.5 Q 245.9 168.1, 246.2 168.2 Q 246.4 184.0, 230.4 183.9 Q 159.8 183.9, 89.8 183.5 Q 73.7 183.9, 74.4 167.9 Q 74.0 167.7, 74.4 168.3 Q 74.0 152.3, 89.9 152.4" fill="none" stroke="#0284C7" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="160.0" y="173.0" text-anchor="middle" class="pill" fill="#0369A1">Borda &amp; Entrega</text>
+  <rect x="80.7" y="218.1" width="232" height="112" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 94.2 217.2 Q 196.2 218.2, 297.8 218.8 Q 311.9 218.6, 312.7 231.4 Q 313.0 274.1, 311.7 316.1 Q 311.4 330.1, 297.4 329.4 Q 195.9 330.4, 93.5 329.9 Q 80.3 329.7, 80.6 316.4 Q 81.0 274.5, 79.5 232.2 Q 79.6 218.6, 93.5 218.4" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 94.0 218.6 Q 195.7 218.4, 297.5 217.7 Q 311.9 218.4, 311.3 232.4 Q 312.5 273.9, 312.3 316.4 Q 311.9 330.0, 297.6 330.5 Q 195.9 329.5, 94.0 329.8 Q 80.1 329.6, 80.1 315.4 Q 80.2 274.0, 80.2 232.5 Q 80.4 218.0, 94.0 217.4" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="196.0" y="266.5" text-anchor="middle" class="node-title">Route 53 + CloudFront</text>
+  <text x="196.0" y="291.5" text-anchor="middle" class="node-sub">AWS WAF + TLS (ACM)</text>
+  <path d="M 196.4 332.6 C 197.2 344.6, 195.9 357.2, 195.4 368.5" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 195.6 332.2 C 196.2 344.6, 195.6 357.2, 195.7 368.3" fill="none" stroke="#475569" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 195.6 368.2 C 193.4 364.3, 192.3 359.6, 190.2 356.5" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 196.3 368.1 C 198.2 363.9, 199.6 360.2, 202.1 356.1" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="80.1" y="373.8" width="232" height="98" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 94.4 374.5 Q 196.3 374.4, 298.8 374.5 Q 311.7 374.5, 311.5 387.4 Q 312.2 422.7, 312.4 457.5 Q 312.0 472.5, 298.4 472.6 Q 196.1 472.5, 93.4 472.0 Q 80.6 471.9, 79.8 458.8 Q 80.4 422.7, 79.8 387.3 Q 80.3 373.9, 94.4 374.1" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 93.7 374.1 Q 195.8 374.8, 297.4 374.0 Q 311.8 374.3, 311.4 387.8 Q 312.0 422.7, 311.8 457.6 Q 312.5 471.6, 298.3 472.4 Q 195.8 472.6, 93.4 471.7 Q 80.0 472.5, 79.5 457.6 Q 80.2 423.0, 80.6 387.7 Q 79.8 373.9, 93.9 374.3" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="196.0" y="415.5" text-anchor="middle" class="node-title">S3 Frontend Estático</text>
+  <text x="196.0" y="440.5" text-anchor="middle" class="node-sub">Bucket privado via OAC</text>
+  <rect x="79.6" y="491.2" width="232" height="98" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 93.6 492.4 Q 196.1 492.3, 297.7 492.7 Q 312.2 492.4, 312.6 505.3 Q 313.0 541.5, 312.2 576.6 Q 311.6 590.4, 298.8 590.9 Q 196.1 590.8, 93.5 589.1 Q 80.2 590.5, 79.5 575.9 Q 80.8 540.7, 79.3 506.7 Q 80.6 492.7, 94.7 492.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 94.3 492.3 Q 195.7 492.5, 298.0 492.4 Q 312.5 492.2, 311.6 506.5 Q 313.0 540.9, 311.9 575.8 Q 311.8 590.5, 297.7 590.5 Q 196.4 590.1, 94.4 590.6 Q 80.2 589.5, 79.9 576.5 Q 80.3 540.8, 80.5 505.5 Q 80.4 491.8, 93.6 491.7" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="196.0" y="533.5" text-anchor="middle" class="node-title">Elastic Load Balancing</text>
+  <text x="196.0" y="558.5" text-anchor="middle" class="node-sub">ALB / NLB → APIs K8s</text>
+  <rect x="403.2" y="168.3" width="434" height="444" rx="18" fill="#FEF9C3" fill-opacity="0.58" stroke="none"/>
+  <path d="M 421.2 167.7 Q 621.5 168.9, 820.5 169.1 Q 838.6 167.6, 837.1 186.8 Q 838.7 389.7, 837.1 594.4 Q 837.2 611.6, 819.1 612.1 Q 621.1 611.9, 421.8 612.2 Q 403.3 611.4, 403.0 594.8 Q 402.5 390.6, 404.2 185.7 Q 403.2 167.6, 422.5 167.3" fill="none" stroke="#CA8A04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 422.1 167.2 Q 620.7 168.5, 820.7 167.5 Q 838.4 167.8, 838.3 185.6 Q 838.0 389.7, 838.1 593.8 Q 837.8 612.5, 819.4 612.4 Q 621.2 611.1, 422.1 612.7 Q 403.9 611.4, 403.5 593.5 Q 402.8 389.8, 403.7 185.7 Q 403.9 168.3, 421.9 167.9" fill="none" stroke="#CA8A04" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="421.7" y="151.5" width="220" height="32" rx="16" fill="#FDE68A" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_422_152_220_32_597"><rect x="422" y="152" width="220" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_422_152_220_32_597)"><line x1="390.9" y1="188.0" x2="413.1" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="400.7" y1="188.0" x2="425.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="411.2" y1="188.0" x2="436.8" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="422.2" y1="188.0" x2="447.8" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="434.3" y1="188.0" x2="457.7" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="444.8" y1="188.0" x2="469.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="456.1" y1="188.0" x2="479.9" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="467.4" y1="188.0" x2="490.6" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="478.6" y1="188.0" x2="501.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="488.4" y1="188.0" x2="513.6" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="500.8" y1="188.0" x2="523.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="510.8" y1="188.0" x2="535.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="521.5" y1="188.0" x2="546.5" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="533.1" y1="188.0" x2="556.9" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="544.2" y1="188.0" x2="567.8" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="555.5" y1="188.0" x2="578.5" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="565.9" y1="188.0" x2="590.1" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="577.9" y1="188.0" x2="600.1" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="588.8" y1="188.0" x2="611.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="598.6" y1="188.0" x2="623.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="610.6" y1="188.0" x2="633.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="620.7" y1="188.0" x2="645.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="632.6" y1="188.0" x2="655.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="642.7" y1="188.0" x2="667.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="654.1" y1="188.0" x2="677.9" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="665.2" y1="188.0" x2="688.8" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 437.8 151.9 Q 532.4 151.7, 626.0 152.5 Q 642.3 151.9, 641.7 168.6 Q 642.9 168.3, 642.0 167.7 Q 641.6 184.0, 625.6 184.1 Q 531.7 184.7, 437.9 183.4 Q 422.4 183.9, 421.3 168.4 Q 421.8 168.3, 422.1 167.5 Q 422.5 152.3, 437.6 151.3" fill="none" stroke="#CA8A04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 438.4 152.1 Q 532.2 151.9, 625.7 151.8 Q 642.2 151.9, 641.8 168.4 Q 641.2 168.2, 642.1 167.5 Q 642.1 184.3, 626.2 183.9 Q 532.3 184.3, 437.8 184.2 Q 421.9 183.9, 422.4 168.3 Q 422.7 168.0, 421.8 168.4 Q 422.0 151.6, 437.8 151.7" fill="none" stroke="#CA8A04" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="532.0" y="173.0" text-anchor="middle" class="pill" fill="#854D0E">Compute &amp; Kubernetes</text>
+  <rect x="429.6" y="217.7" width="382" height="118" rx="14" fill="#FFFBEB" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_430_218_382_118_297"><rect x="430" y="218" width="382" height="118" rx="14"/></clipPath>
+  <g clip-path="url(#clip_430_218_382_118_297)"><line x1="312.0" y1="340.0" x2="400.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="323.4" y1="340.0" x2="411.1" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="333.9" y1="340.0" x2="422.6" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="345.4" y1="340.0" x2="433.1" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="356.1" y1="340.0" x2="444.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="367.1" y1="340.0" x2="455.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="377.2" y1="340.0" x2="467.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="388.2" y1="340.0" x2="478.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="399.0" y1="340.0" x2="489.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="411.2" y1="340.0" x2="499.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="421.1" y1="340.0" x2="511.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="432.1" y1="340.0" x2="522.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="444.0" y1="340.0" x2="532.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="455.5" y1="340.0" x2="543.0" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="465.9" y1="340.0" x2="554.6" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="476.1" y1="340.0" x2="566.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="488.7" y1="340.0" x2="575.8" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="498.9" y1="340.0" x2="587.6" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="510.5" y1="340.0" x2="598.0" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="521.8" y1="340.0" x2="608.7" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="531.7" y1="340.0" x2="620.8" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="542.6" y1="340.0" x2="631.9" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="554.7" y1="340.0" x2="641.8" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="564.2" y1="340.0" x2="654.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="576.6" y1="340.0" x2="663.9" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="587.8" y1="340.0" x2="674.7" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="598.1" y1="340.0" x2="686.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="609.0" y1="340.0" x2="697.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="620.8" y1="340.0" x2="707.7" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="630.5" y1="340.0" x2="720.0" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="642.5" y1="340.0" x2="730.0" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="653.6" y1="340.0" x2="740.9" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="664.2" y1="340.0" x2="752.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="675.8" y1="340.0" x2="762.7" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="685.9" y1="340.0" x2="774.6" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="696.2" y1="340.0" x2="786.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="707.8" y1="340.0" x2="796.7" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="718.4" y1="340.0" x2="808.1" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="729.3" y1="340.0" x2="819.2" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="741.0" y1="340.0" x2="829.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="751.2" y1="340.0" x2="841.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="763.8" y1="340.0" x2="850.7" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="773.5" y1="340.0" x2="863.0" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="784.6" y1="340.0" x2="873.9" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="796.2" y1="340.0" x2="884.3" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="808.0" y1="340.0" x2="894.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="818.3" y1="340.0" x2="906.2" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="829.1" y1="340.0" x2="917.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="841.0" y1="340.0" x2="927.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="850.1" y1="340.0" x2="940.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="862.9" y1="340.0" x2="949.6" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="873.1" y1="340.0" x2="961.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="883.0" y1="340.0" x2="973.5" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="895.4" y1="340.0" x2="983.1" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="905.8" y1="340.0" x2="994.7" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="916.1" y1="340.0" x2="1006.4" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="928.9" y1="340.0" x2="1015.6" y2="214.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 443.3 218.1 Q 620.6 219.0, 798.2 218.8 Q 811.4 218.0, 812.0 231.2 Q 812.5 276.6, 811.4 322.2 Q 812.4 335.4, 797.4 335.9 Q 621.1 337.3, 443.8 335.7 Q 429.6 335.9, 429.8 321.3 Q 429.2 276.7, 430.9 232.6 Q 430.5 217.6, 443.3 218.2" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 444.4 218.6 Q 621.4 218.4, 798.1 218.3 Q 812.2 218.0, 811.6 231.7 Q 811.4 277.3, 812.4 321.7 Q 812.4 336.2, 797.8 335.3 Q 621.0 336.6, 444.1 335.8 Q 429.8 335.6, 430.1 322.5 Q 429.4 277.1, 430.2 231.4 Q 429.9 218.1, 443.5 218.0" fill="none" stroke="#B45309" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="621.0" y="269.5" text-anchor="middle" class="node-title">Cluster K8s (kubeadm + Ansible)</text>
+  <text x="621.0" y="294.5" text-anchor="middle" class="node-sub">EC2 privadas Multi-AZ • ASG + SSM</text>
+  <path d="M 620.4 338.4 C 621.9 350.6, 620.8 363.2, 621.0 373.7" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 620.8 337.6 C 621.8 350.6, 620.9 363.2, 620.7 373.9" fill="none" stroke="#475569" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 620.9 374.1 C 618.5 370.0, 617.2 365.9, 614.8 362.1" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 620.7 374.3 C 622.4 370.1, 624.7 366.2, 626.7 362.1" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="429.5" y="380.7" width="382" height="98" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 443.9 379.8 Q 620.7 380.6, 798.4 379.2 Q 812.4 380.6, 811.3 393.6 Q 811.2 429.0, 812.6 463.9 Q 812.6 477.7, 798.6 477.5 Q 620.6 478.9, 444.1 477.3 Q 430.3 477.8, 429.6 464.8 Q 429.3 429.5, 430.4 393.9 Q 430.6 379.6, 444.3 380.1" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 443.4 380.1 Q 621.2 379.4, 798.5 379.8 Q 811.9 379.8, 811.3 394.3 Q 811.7 428.7, 811.5 463.7 Q 812.0 478.0, 797.6 477.8 Q 620.8 478.5, 443.5 478.6 Q 430.0 477.5, 429.9 463.8 Q 430.7 429.4, 429.9 393.7 Q 430.4 379.8, 444.6 380.7" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="621.0" y="421.5" text-anchor="middle" class="node-title">Microsserviços (Amazon ECR)</text>
+  <text x="621.0" y="446.5" text-anchor="middle" class="node-sub">Main API • InvoiceGenerator • Notificator</text>
+  <rect x="430.6" y="496.1" width="382" height="94" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 444.6 496.5 Q 620.5 496.3, 798.7 496.7 Q 812.6 495.6, 811.2 509.7 Q 811.2 543.1, 811.9 575.9 Q 811.6 590.1, 797.3 590.5 Q 621.3 590.7, 444.2 590.3 Q 429.7 590.1, 429.3 576.3 Q 428.7 542.7, 430.6 509.2 Q 430.4 495.8, 443.3 496.1" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 443.4 496.3 Q 620.6 495.5, 797.4 495.3 Q 811.6 496.0, 812.7 510.1 Q 812.3 543.2, 811.3 576.3 Q 811.8 590.0, 797.9 590.2 Q 620.7 589.8, 444.3 590.1 Q 430.3 589.5, 430.3 576.5 Q 429.6 542.9, 430.1 510.3 Q 429.6 495.8, 443.8 495.6" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="621.0" y="535.5" text-anchor="middle" class="node-title">CloudWatch &amp; Metrics Insights</text>
+  <text x="621.0" y="560.5" text-anchor="middle" class="node-sub">Escalonamento automático &amp; alarmes</text>
+  <rect x="904.2" y="167.3" width="320" height="444" rx="18" fill="#DCFCE7" fill-opacity="0.58" stroke="none"/>
+  <path d="M 922.2 168.2 Q 1064.6 167.7, 1205.3 169.0 Q 1223.2 168.5, 1224.5 185.3 Q 1223.3 390.0, 1223.2 594.3 Q 1223.3 612.3, 1206.5 612.2 Q 1063.9 610.5, 922.8 611.3 Q 903.7 612.2, 903.8 594.8 Q 904.2 389.7, 904.1 185.8 Q 903.2 167.4, 921.5 169.0" fill="none" stroke="#16A34A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 921.9 168.6 Q 1064.2 167.5, 1205.6 168.0 Q 1223.8 168.5, 1223.3 186.2 Q 1223.6 389.9, 1224.3 594.1 Q 1224.3 612.5, 1205.9 612.0 Q 1064.3 611.4, 921.5 611.2 Q 903.5 611.6, 903.4 593.4 Q 903.0 390.5, 904.6 186.0 Q 903.7 167.5, 922.2 168.0" fill="none" stroke="#16A34A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="921.2" y="152.1" width="196" height="32" rx="16" fill="#BBF7D0" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_922_152_196_32_423"><rect x="922" y="152" width="196" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_922_152_196_32_423)"><line x1="890.3" y1="188.0" x2="913.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="900.1" y1="188.0" x2="925.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="912.6" y1="188.0" x2="935.4" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="922.6" y1="188.0" x2="947.4" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="933.1" y1="188.0" x2="958.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="945.7" y1="188.0" x2="968.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="955.2" y1="188.0" x2="980.8" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="966.5" y1="188.0" x2="991.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="977.1" y1="188.0" x2="1002.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="988.1" y1="188.0" x2="1013.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1000.5" y1="188.0" x2="1023.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1011.9" y1="188.0" x2="1034.1" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1021.7" y1="188.0" x2="1046.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1032.7" y1="188.0" x2="1057.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1044.9" y1="188.0" x2="1067.1" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1054.2" y1="188.0" x2="1079.8" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1066.7" y1="188.0" x2="1089.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1077.1" y1="188.0" x2="1100.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1088.1" y1="188.0" x2="1111.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1098.1" y1="188.0" x2="1123.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1109.5" y1="188.0" x2="1134.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1120.5" y1="188.0" x2="1145.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1131.3" y1="188.0" x2="1156.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1142.7" y1="188.0" x2="1167.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 937.6 152.5 Q 1020.4 152.7, 1102.2 152.4 Q 1118.3 152.1, 1117.3 168.1 Q 1117.5 167.7, 1117.4 168.2 Q 1117.9 184.2, 1101.9 184.2 Q 1019.6 184.0, 937.4 183.3 Q 921.5 183.8, 922.7 168.2 Q 922.8 167.6, 922.0 168.1 Q 921.9 152.5, 937.7 152.1" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 938.3 152.0 Q 1019.8 151.5, 1101.9 152.2 Q 1117.6 151.8, 1118.3 168.4 Q 1118.4 167.8, 1117.6 168.4 Q 1118.0 184.3, 1101.6 184.5 Q 1019.8 184.5, 937.8 183.8 Q 922.3 184.1, 921.5 167.8 Q 921.4 167.8, 921.6 167.9 Q 921.7 151.9, 937.8 152.4" fill="none" stroke="#16A34A" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1020.0" y="173.0" text-anchor="middle" class="pill" fill="#166534">Dados &amp; Mensageria</text>
+  <rect x="928.4" y="217.9" width="272" height="108" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 941.5 217.7 Q 1064.2 218.0, 1185.2 217.3 Q 1199.9 217.4, 1200.1 231.4 Q 1199.3 271.8, 1200.0 311.5 Q 1199.8 325.4, 1186.5 325.6 Q 1064.4 325.7, 942.6 326.1 Q 928.4 326.3, 928.2 311.4 Q 927.5 271.7, 928.8 232.6 Q 928.2 218.6, 941.6 217.9" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 941.9 218.1 Q 1063.7 219.0, 1186.1 217.3 Q 1199.9 218.0, 1200.1 232.4 Q 1199.7 272.0, 1199.6 311.9 Q 1200.3 325.8, 1186.2 326.5 Q 1063.7 327.0, 942.3 325.7 Q 927.5 325.6, 927.9 311.4 Q 928.4 271.7, 928.2 231.6 Q 927.7 217.9, 942.6 217.8" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1064.0" y="264.5" text-anchor="middle" class="node-title">Aurora &amp; DocumentDB</text>
+  <text x="1064.0" y="289.5" text-anchor="middle" class="node-sub">Relacional + NoSQL gerenciados</text>
+  <rect x="927.7" y="348.4" width="272" height="112" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 941.3 348.1 Q 1064.4 349.3, 1186.0 348.0 Q 1199.7 348.4, 1200.2 361.5 Q 1200.2 403.5, 1199.8 445.3 Q 1200.4 459.7, 1186.4 459.8 Q 1064.1 459.7, 942.4 459.2 Q 928.7 460.7, 927.1 446.7 Q 928.0 403.7, 927.2 361.8 Q 928.5 348.5, 942.3 348.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 941.7 348.0 Q 1063.7 348.4, 1185.8 348.5 Q 1200.0 348.3, 1199.6 361.7 Q 1199.8 403.9, 1200.6 446.5 Q 1200.5 459.8, 1186.6 459.4 Q 1063.6 460.9, 941.9 459.3 Q 927.9 459.8, 928.4 446.4 Q 927.4 404.4, 927.4 361.6 Q 928.4 347.8, 942.3 348.0" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1064.0" y="396.5" text-anchor="middle" class="node-title">SNS → SQS + DLQ → SES</text>
+  <text x="1064.0" y="421.5" text-anchor="middle" class="node-sub">Pedidos, notas fiscais &amp; e-mails</text>
+  <rect x="927.4" y="482.3" width="272" height="108" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 941.4 481.7 Q 1063.9 481.2, 1185.6 481.8 Q 1200.2 481.8, 1199.9 496.2 Q 1200.4 536.0, 1199.7 576.3 Q 1200.4 589.8, 1186.4 589.7 Q 1064.6 590.6, 942.5 589.4 Q 928.2 590.2, 927.1 575.9 Q 926.8 536.3, 928.9 495.3 Q 928.3 481.6, 942.1 481.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 942.4 481.4 Q 1064.0 482.5, 1185.6 481.5 Q 1199.6 481.7, 1200.3 495.7 Q 1200.2 535.6, 1200.2 576.2 Q 1199.7 590.2, 1185.9 589.3 Q 1063.6 590.1, 941.8 590.3 Q 928.4 589.9, 928.2 576.4 Q 928.4 535.9, 928.5 495.7 Q 928.0 481.7, 941.7 481.3" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1064.0" y="528.5" text-anchor="middle" class="node-title">Secrets Manager &amp; S3</text>
+  <text x="1064.0" y="553.5" text-anchor="middle" class="node-sub">Credenciais, PDFs e logs</text>
+  <path d="M 316.1 539.9 C 365.7 540.8, 368.5 276.9, 423.6 275.8" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 316.1 540.2 C 365.5 539.8, 370.4 276.9, 424.0 276.2" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 423.6 276.2 C 419.8 278.2, 415.6 280.7, 412.5 282.4" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 424.3 276.0 C 419.9 273.2, 416.1 272.4, 412.3 269.8" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="339.9" y="398.1" width="56" height="24" rx="8" fill="#FDFCF8" fill-opacity="1" stroke="none"/>
+  <path d="M 347.6 397.5 Q 368.3 397.3, 388.3 397.9 Q 396.3 397.8, 395.6 405.7 Q 396.0 409.9, 395.5 413.5 Q 396.1 422.3, 387.6 421.9 Q 368.3 422.0, 347.7 422.5 Q 339.6 422.0, 340.3 414.3 Q 340.8 409.7, 340.3 405.6 Q 340.2 398.1, 348.2 397.9" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 347.8 398.1 Q 368.1 397.8, 388.3 397.7 Q 396.0 398.1, 395.8 405.7 Q 396.4 410.0, 396.4 414.2 Q 395.7 421.9, 388.1 422.4 Q 367.8 421.8, 348.4 422.1 Q 340.2 422.0, 339.6 414.3 Q 339.9 409.8, 339.7 406.2 Q 339.7 398.1, 347.9 397.9" fill="none" stroke="#94A3B8" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="368.0" y="414.0" text-anchor="middle" class="edge">API</text>
+  <path d="M 816.1 275.4 C 853.8 276.5, 891.6 276.7, 923.9 275.7" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 815.8 276.1 C 853.8 276.3, 891.6 276.6, 923.8 276.5" fill="none" stroke="#475569" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 924.1 276.2 C 920.3 278.2, 915.7 280.2, 912.7 281.9" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 924.0 275.9 C 920.3 273.5, 916.1 272.1, 912.9 270.1" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 815.8 427.6 C 853.8 419.8, 891.3 411.9, 923.7 404.5" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 815.6 428.1 C 853.7 419.1, 891.7 411.6, 924.5 403.8" fill="none" stroke="#475569" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 923.8 403.8 C 920.4 407.3, 917.5 409.7, 914.4 412.4" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 923.6 404.4 C 919.6 403.2, 915.0 402.0, 911.2 400.7" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="56.7" y="664.4" width="1168" height="92" rx="18" fill="#EDE9FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 73.7 665.0 Q 639.6 665.3, 1205.3 664.8 Q 1223.5 664.1, 1223.6 681.7 Q 1223.9 710.1, 1224.6 737.4 Q 1224.0 755.3, 1206.4 756.4 Q 640.5 755.3, 73.9 756.7 Q 56.6 756.8, 55.7 737.6 Q 55.6 709.9, 55.1 681.6 Q 55.9 664.5, 73.2 664.5" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 74.1 664.4 Q 640.3 664.5, 1205.4 663.2 Q 1223.7 663.6, 1224.8 682.6 Q 1223.3 710.5, 1224.1 737.8 Q 1224.4 755.5, 1206.7 755.2 Q 640.5 754.9, 74.3 755.4 Q 55.4 756.0, 55.3 737.9 Q 56.1 710.0, 56.8 681.5 Q 55.4 664.2, 73.5 664.5" fill="none" stroke="#7C3AED" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="73.9" y="647.9" width="306" height="32" rx="16" fill="#DDD6FE" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_648_306_32_574"><rect x="74" y="648" width="306" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_74_648_306_32_574)"><line x1="41.7" y1="684.0" x2="66.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="53.6" y1="684.0" x2="76.4" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="64.9" y1="684.0" x2="87.1" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="75.3" y1="684.0" x2="98.7" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="85.8" y1="684.0" x2="110.2" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="97.4" y1="684.0" x2="120.6" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="107.3" y1="684.0" x2="132.7" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="118.5" y1="684.0" x2="143.5" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="129.9" y1="684.0" x2="154.1" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="141.7" y1="684.0" x2="164.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="152.4" y1="684.0" x2="175.6" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="163.2" y1="684.0" x2="186.8" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="173.7" y1="684.0" x2="198.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="184.9" y1="684.0" x2="209.1" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="195.8" y1="684.0" x2="220.2" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="207.2" y1="684.0" x2="230.8" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="218.7" y1="684.0" x2="241.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="229.2" y1="684.0" x2="252.8" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="240.6" y1="684.0" x2="263.4" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="251.0" y1="684.0" x2="275.0" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="261.1" y1="684.0" x2="286.9" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="272.8" y1="684.0" x2="297.2" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="283.7" y1="684.0" x2="308.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="294.8" y1="684.0" x2="319.2" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="306.1" y1="684.0" x2="329.9" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="317.2" y1="684.0" x2="340.8" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="327.7" y1="684.0" x2="352.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="339.5" y1="684.0" x2="362.5" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="349.6" y1="684.0" x2="374.4" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="362.0" y1="684.0" x2="384.0" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="371.7" y1="684.0" x2="396.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="383.4" y1="684.0" x2="406.6" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="394.0" y1="684.0" x2="418.0" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="404.0" y1="684.0" x2="430.0" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 89.4 648.4 Q 226.8 648.8, 363.9 647.8 Q 379.9 647.5, 380.1 664.0 Q 379.9 663.9, 380.0 663.6 Q 379.6 680.0, 364.4 679.7 Q 227.4 680.8, 90.2 680.5 Q 74.2 680.1, 74.1 663.5 Q 74.7 664.4, 74.0 664.2 Q 74.0 648.4, 89.7 647.7" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 90.0 648.2 Q 227.0 647.6, 363.9 647.8 Q 379.8 647.7, 379.9 663.7 Q 380.2 664.0, 380.5 664.4 Q 380.2 680.1, 364.5 679.5 Q 226.8 680.5, 90.0 680.3 Q 73.8 679.9, 74.0 664.0 Q 73.6 663.9, 73.6 663.6 Q 73.8 647.9, 90.4 648.0" fill="none" stroke="#7C3AED" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="227.0" y="669.0" text-anchor="middle" class="pill" fill="#5B21B6">7 Camadas Isoladas (Terraform)</text>
+  <text x="640.0" y="722.0" text-anchor="middle" class="node-sub">Concluídas: backend/ · network/ · server/   ·   Em andamento: serverless/   ·   Próximas: observability/ · site/ · ansible/</text>
 </svg>
