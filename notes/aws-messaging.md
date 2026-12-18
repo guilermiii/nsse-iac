@@ -2,12 +2,12 @@ Conceito de filas e mensageria, é uma maneira de mantermos a resiliciencia pens
 
 Mensageria
 
-em termos simples, refere-se a troca de mensagens entre sistemas através de um intermediário, ou seja, um midware, isso permite a comunicacao entre diferentes sistemas em diferentes linguagens. Baseia-se no conceito de producao e consumidor, acho que pra definir isso aqui de uma maneira mais simples, seria aquelas notificas que recebemos no e-mail, quando assinamos um jornal virtual, exemplo o thenews, eu sou um consumidor do thenews, que faz suas publicacoes, ou seja, sou um microservico que estou "escutando", esperando ele publicar para que eu possa consumir aquela mensagem/conteudo que nesse caso seria a noticia enviada no e-mail.
+em termos simples, refere-se a troca de mensagens entre sistemas através de um intermediário, ou seja, um midware, isso permite a comunicacao entre diferentes sistemas em diferentes linguagens. Baseia-se no conceito de producao e consumidor, acho que pra definir isso aqui de uma maneira mais simples, seria aquelas notificas que recebemos no e-mail, quando assinamos um jornal virtual, exemplo o thenews, eu sou um consumidor do thenews, que faz suas publicacoes, ou seja, sou um microservico que estou "escutando", esperando ele publicar para que eu possa consumir aquela mensagem/conteudo que nesse caso seria a noticia enviada no e-mail. Esse exemplo da newsletter ilustra bem o modelo Push (o serviço empurra a notificação para os assinantes, como o SNS), diferente do modelo Pull de filas tradicionais (onde o consumidor vai ativamente buscar a mensagem na fila, como no SQS).
 
 levando para o rumo comercial, eu poderia ter o caso do ecommerce, que quando o cliente paga, o sistema faz varias coisas de maneira assincrona que o cliente nao ve, como emissao de nota fiscal, emissao do pedido pra logistica atuar, atualizacao do estoque, tem varias coisas que podem ser utilizadas como exemplo.
 
 Fidelis em seu blog fala: Estabelecer um canal comum entre o destinatário e o remetente da mensagem é uma premissa para que esse tipo de abordagem funcione bem.
-Ou seja, pra funcionar bem, os dois lados tem que utilizar um protocolo igual para que funcione, existem varios como JMS, AMQP MQTT STOMP, MSMQ, os legais aqui sao o AMQP que é pra ser um protocolo universal entao basta verificar se a linguagem tem suporte, umma solucao que utiliza desse protocolo é o RabbitMQ, o outro protocolo usado em uma tecnologia bem conhecida é o STOMP que é utilizado pelo Kafka.
+Ou seja, pra funcionar bem, os dois lados tem que utilizar um protocolo igual para que funcione, existem varios como JMS, AMQP, MQTT, STOMP, MSMQ, os legais aqui sao o AMQP que é pra ser um protocolo universal entao basta verificar se a linguagem tem suporte, uma solucao que utiliza desse protocolo é o RabbitMQ. Ja o STOMP é um protocolo textual usado em brokers tradicionais como ActiveMQ e RabbitMQ (via plugin). O Kafka, por outro lado, nao usa STOMP: ele utiliza seu proprio protocolo binario proprietario sobre TCP (Kafka Wire Protocol), otimizado para alto throughput e zero-copy.
 
 detalhes sobre os protocolos voce encontra ai na internet, tem um artigo muito bom que fala sobre mensageria e os protocolos é o https://www.sensedia.com.br/post/o-que-e-mensageria-tudo-o-que-voce-precisa-saber
 
@@ -15,9 +15,9 @@ Aqui sao minhas anotacoes de estudo de varias fontes diferentes, aqui ta detalha
 
 é comum ouvir o nome Broker que seria o midware, que por sua vez seria alguma dessas solucoes como kafka e rabbitMQ
 
-Ate o momento nao sei se é muito utilizado o modelo de mensageria point to point, que permite o envio apenas de 1 por 1, uma mensagem com 1 componente por vez, para cada assinante.
+O modelo de mensageria point to point (ponto a ponto) é sim muito utilizado — inclusive é o modelo do próprio Amazon SQS —, permitindo o envio de 1 para 1, onde cada mensagem entra na fila e é processada por um único consumidor por vez.
 
-Um que eu ja vi em alguns sitemas de colegas e materias de estudo é o publish/subscribre, na GCP tem um recurso de mensageria que chama pub/sub. faz o que eu to escrevendo aqui. é o servico gerenciado da GCP, assim como a AWS tem o SQS.
+Outro modelo muito comum em sistemas de colegas e materiais de estudo é o publish/subscribe (1 para N). Na GCP tem um recurso gerenciado de mensageria que chama Cloud Pub/Sub e implementa exatamente esse padrão; na AWS, o equivalente mais direto é o Amazon SNS (ou a combinação SNS + SQS), enquanto o SQS sozinho atua no modelo de fila ponto a ponto.
 
 Para escalar esse servico, é preciso utilizar varios servidores, onde a tecnologia vai gravar em varios servidores pra nao perder a mensagem, entao na hora do envio, pode ser que vá algo duplicado, nao espere ordem aqui, pelomenos nao no servico standart, na AWS o SQS é standart ou FIFO, o FIFO aplica aquela estrutura de dados que aprendemos na faculdade, first in first out, quando trabalhamos com filas e mensageria, é praticamente obrigatorio que a aplicacao seja idenpotente, ela tem que conseguir filtrar que veio duplicado, fora de ordem e etc. 
 
@@ -28,7 +28,7 @@ Na aws é mais simples. tras commodit em algumas coisas, como esse processo da f
 ![alt text](image.png)
 
 
-ah, tem a politica de redrive, que se der erro e cair na fila de baixo, ela reencaminha pra fila principal e tenta novamente.
+ah, vale nao confundir dois nomes parecidos na AWS: a Redrive Policy (configurada na fila principal) é a regra que manda mensagens com falha da fila principal para a DLQ após atingir o limite de tentativas (maxReceiveCount); já o DLQ Redrive (recurso "Start DLQ redrive", habilitado pela Redrive Allow Policy na DLQ) é o que permite reencaminhar as mensagens da DLQ de volta para a fila principal (ou outra fila) para tentar processar novamente depois de corrigir o erro.
 
 trade offs abaixo: (ajuda do geminelson)
 1. O Ecossistema de Mensageria na AWS: Escolhendo a Ferramenta Correta
@@ -130,9 +130,9 @@ Plaintext
 
     Criptografia em Repouso:
 
-        Ativar SSE (Server-Side Encryption) utilizando AWS KMS.
+        Por padrão, o SQS já habilita SSE-SQS (Server-Side Encryption usando chaves gerenciadas pelo próprio SQS), que é gratuito e não gera chamadas ao KMS. Quando há requisitos mais rígidos de governança/auditoria, utiliza-se SSE-KMS (AWS KMS).
 
-        Trade-off: Usar a chave padrão gerenciada pela AWS (alias/aws/sqs) é gratuito e sem fricção de configuração, mas usar uma chave gerenciada pelo cliente (CMK) permite definir rotação anual automática e auditoria fina no CloudTrail sobre quem lê e descriptografa mensagens.
+        Trade-off: SSE-SQS é gratuito e sem fricção de configuração. Já o SSE-KMS com a chave gerenciada pela AWS (alias/aws/sqs) NÃO é gratuito — ele cobra pelas chamadas de API ao KMS (custo que pode ser bastante reduzido configurando o Data Key Reuse Period). Usar uma chave gerenciada pelo cliente (CMK) adiciona o custo mensal da chave além das chamadas de API, mas é obrigatório quando você precisa de acesso cross-account, políticas de chave mais granulares, rotação customizada e auditoria fina no CloudTrail sobre quem lê e descriptografa mensagens.
 
     IAM Roles vs. Resource-based Policies:
 
